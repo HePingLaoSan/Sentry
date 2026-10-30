@@ -7,6 +7,7 @@ final class AppState: ObservableObject {
     let cameraService = CameraService()
     let faceRecognition = FaceRecognitionService()
     let eventStore = EventStore()
+    private let loginItemService = LoginItemService()
 
     @Published var mode: SentryMode = .disarmed
     @Published var lastMotionScore: Double = 0
@@ -21,6 +22,7 @@ final class AppState: ObservableObject {
     private var lastAnalysisDate = Date.distantPast
 
     init() {
+        loginItemService.registerIfPackagedApp()
         cameraService.onSampleBuffer = { [weak self] sampleBuffer in
             self?.process(sampleBuffer: sampleBuffer)
         }
@@ -106,11 +108,12 @@ final class AppState: ObservableObject {
             return
         }
 
+        let eventID = UUID()
         let event = SentryEvent(
-            id: UUID(),
+            id: eventID,
             createdAt: Date(),
             classification: classification,
-            videoURL: eventStore.makeEventVideoURL(for: UUID()),
+            videoURL: eventStore.makeEventVideoURL(for: eventID),
             snapshotURL: nil,
             confidence: lastRecognition?.bestOwnerDistance.map(Double.init),
             note: nil

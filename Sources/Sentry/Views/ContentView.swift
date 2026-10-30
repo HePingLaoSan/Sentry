@@ -44,11 +44,16 @@ struct ContentView: View {
                     CameraPreview(session: appState.cameraService.session)
                         .frame(minWidth: 640, minHeight: 400)
                 } else {
-                    ContentUnavailableView(
-                        "需要摄像头权限",
-                        systemImage: "camera.fill",
-                        description: Text("允许 Sentry 访问摄像头后才能启动哨兵模式。")
-                    )
+                    VStack(spacing: 12) {
+                        Image(systemName: "camera.fill")
+                            .font(.system(size: 42))
+                            .foregroundStyle(.secondary)
+                        Text("需要摄像头权限")
+                            .font(.title3)
+                        Text("允许 Sentry 访问摄像头后才能启动哨兵模式。")
+                            .foregroundStyle(.secondary)
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
 
                 HStack {

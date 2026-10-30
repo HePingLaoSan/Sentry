@@ -4,6 +4,18 @@
 <dict>
     <key>CFBundleDisplayName</key>
     <string>Sentry</string>
+    <key>CFBundleName</key>
+    <string>Sentry</string>
+    <key>CFBundleExecutable</key>
+    <string>Sentry</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>CFBundleShortVersionString</key>
+    <string>0.1.0</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>13.0</string>
     <key>CFBundleIdentifier</key>
     <string>com.example.sentry</string>
     <key>NSCameraUsageDescription</key>

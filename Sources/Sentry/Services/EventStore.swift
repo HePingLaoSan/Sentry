@@ -7,6 +7,7 @@ final class EventStore: ObservableObject {
     private let fileManager = FileManager.default
     private let storageDirectory: URL
     private let metadataURL: URL
+    var retentionDays = 7
 
     init() {
         let appSupport = fileManager.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
@@ -14,6 +15,7 @@ final class EventStore: ObservableObject {
         metadataURL = storageDirectory.appendingPathComponent("events.json")
         try? fileManager.createDirectory(at: storageDirectory, withIntermediateDirectories: true)
         load()
+        removeExpiredEvents()
     }
 
     func add(_ event: SentryEvent) {
@@ -39,6 +41,19 @@ final class EventStore: ObservableObject {
 
     func makeEventVideoURL(for id: UUID) -> URL {
         storageDirectory.appendingPathComponent("\(id.uuidString).mov")
+    }
+
+
+    private func removeExpiredEvents() {
+        let cutoff = Date().addingTimeInterval(-Double(retentionDays) * 24 * 60 * 60)
+        let expired = events.filter { $0.createdAt < cutoff }
+        guard !expired.isEmpty else { return }
+        expired.forEach { event in
+            if let videoURL = event.videoURL { try? fileManager.removeItem(at: videoURL) }
+            if let snapshotURL = event.snapshotURL { try? fileManager.removeItem(at: snapshotURL) }
+        }
+        events.removeAll { $0.createdAt < cutoff }
+        save()
     }
 
     private func load() {

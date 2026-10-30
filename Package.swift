@@ -13,12 +13,13 @@ let package = Package(
         .executableTarget(
             name: "Sentry",
             path: "Sources/Sentry",
-            resources: [.process("Resources")]
+            exclude: ["Resources"]
         ),
         .testTarget(
             name: "SentryTests",
             dependencies: ["Sentry"],
             path: "Tests/SentryTests"
         )
-    ]
+    ],
+    swiftLanguageModes: [.v5]
 )

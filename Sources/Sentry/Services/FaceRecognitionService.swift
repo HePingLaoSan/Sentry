@@ -6,19 +6,35 @@ final class FaceRecognitionService {
     private(set) var ownerTemplate: VNFeaturePrintObservation?
     var ownerMatchThreshold: Float = 0.55
 
+    private let ownerTemplateURL: URL
+
+    init() {
+        let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
+        let directory = appSupport.appendingPathComponent("Sentry", isDirectory: true)
+        try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        ownerTemplateURL = directory.appendingPathComponent("owner-face.dat")
+        loadOwnerTemplate()
+    }
+
     var hasOwner: Bool { ownerTemplate != nil }
 
     func clearOwner() {
         ownerTemplate = nil
+        try? FileManager.default.removeItem(at: ownerTemplateURL)
     }
 
     @discardableResult
     func enrollOwner(from sampleBuffer: CMSampleBuffer) throws -> Bool {
-        guard let pixelBuffer = CMSampleBufferGetImageBuffer(sampleBuffer),
-              let featurePrint = try makeFaceFeaturePrint(from: pixelBuffer) else {
+        guard let pixelBuffer = CMSampleBufferGetImageBuffer(sampleBuffer) else {
+            return false
+        }
+        let faces = try detectFaces(in: pixelBuffer)
+        guard let face = faces.max(by: { $0.boundingBox.width * $0.boundingBox.height < $1.boundingBox.width * $1.boundingBox.height }),
+              let featurePrint = try makeFaceFeaturePrint(from: pixelBuffer, face: face) else {
             return false
         }
         ownerTemplate = featurePrint
+        saveOwnerTemplate()
         return true
     }
 
@@ -59,6 +75,23 @@ final class FaceRecognitionService {
             unknownFaceCount: unknownCount,
             bestOwnerDistance: bestDistance
         )
+    }
+
+
+    private func saveOwnerTemplate() {
+        guard let ownerTemplate,
+              let data = try? NSKeyedArchiver.archivedData(withRootObject: ownerTemplate, requiringSecureCoding: false) else {
+            return
+        }
+        try? data.write(to: ownerTemplateURL, options: .atomic)
+    }
+
+    private func loadOwnerTemplate() {
+        guard let data = try? Data(contentsOf: ownerTemplateURL),
+              let template = try? NSKeyedUnarchiver.unarchivedObject(ofClass: VNFeaturePrintObservation.self, from: data) else {
+            return
+        }
+        ownerTemplate = template
     }
 
     private func detectFaces(in pixelBuffer: CVPixelBuffer) throws -> [VNFaceObservation] {

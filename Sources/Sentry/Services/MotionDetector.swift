@@ -41,7 +41,7 @@ final class MotionDetector {
 
         let width = CVPixelBufferGetWidth(pixelBuffer)
         let height = CVPixelBufferGetHeight(pixelBuffer)
-        let stride = CVPixelBufferGetBytesPerRowOfPlane(pixelBuffer, 0)
+        let rowStride = CVPixelBufferGetBytesPerRowOfPlane(pixelBuffer, 0)
         let format = CVPixelBufferGetPixelFormatType(pixelBuffer)
         guard let baseAddress = CVPixelBufferGetBaseAddressOfPlane(pixelBuffer, 0) else { return [] }
 
@@ -56,10 +56,10 @@ final class MotionDetector {
                 switch format {
                 case kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange,
                      kCVPixelFormatType_420YpCbCr8BiPlanarFullRange:
-                    samples.append(data[y * stride + x])
+                    samples.append(data[y * rowStride + x])
                 default:
                     let pixelStride = max(1, CVPixelBufferGetBytesPerRow(pixelBuffer) / max(width, 1))
-                    samples.append(data[y * stride + x * pixelStride])
+                    samples.append(data[y * rowStride + x * pixelStride])
                 }
             }
         }
