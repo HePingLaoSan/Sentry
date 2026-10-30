@@ -1,0 +1,72 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+  color: #20252a;
+  background: #f3f5f4;
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 960px; min-height: 620px; background: #f3f5f4; }
+button { font: inherit; }
+.app-shell { display: flex; min-height: 100vh; }
+.sidebar { width: 284px; padding: 30px 24px 24px; background: #1f2728; color: #eaf0eb; display: flex; flex-direction: column; gap: 24px; }
+.brand { display: flex; align-items: center; gap: 11px; font-size: 22px; font-weight: 700; letter-spacing: -.04em; }
+.brand-mark { display: grid; place-items: center; width: 31px; height: 31px; border-radius: 10px; color: #1f2728; background: #c9f56e; font-size: 17px; font-weight: 800; }
+.status-card { display: flex; align-items: flex-start; gap: 12px; padding: 15px; border: 1px solid rgba(255,255,255,.11); border-radius: 14px; background: rgba(255,255,255,.05); }
+.status-card strong, .status-card span { display: block; }
+.status-card strong { margin-bottom: 5px; font-size: 14px; }
+.status-card span { color: #aab6b0; font-size: 11px; line-height: 1.45; }
+.status-dot { width: 9px; height: 9px; margin-top: 4px; border-radius: 99px; background: #77827e; box-shadow: 0 0 0 4px rgba(119,130,126,.13); }
+.status-dot.armed { background: #c9f56e; box-shadow: 0 0 0 4px rgba(201,245,110,.12); }
+.status-dot.recording { background: #ff7569; box-shadow: 0 0 0 4px rgba(255,117,105,.12); }
+.primary-button, .secondary-button { border: 0; border-radius: 10px; padding: 12px 14px; cursor: pointer; font-weight: 700; transition: transform .15s, opacity .15s, background .15s; }
+.primary-button { color: #1f2728; background: #c9f56e; }
+.primary-button.armed { color: #fff; background: #ca635b; }
+.primary-button:hover, .secondary-button:hover { transform: translateY(-1px); }
+.primary-button:disabled, .secondary-button:disabled, .text-button:disabled { cursor: default; opacity: .5; }
+.secondary-button { width: 100%; color: #1f2728; background: #e5ece6; }
+.control-section { border-top: 1px solid rgba(255,255,255,.1); padding-top: 20px; }
+.section-heading { display: flex; align-items: center; justify-content: space-between; color: #eaf0eb; font-size: 13px; font-weight: 700; }
+.section-heading.large { color: #20252a; }
+.helper { margin: 10px 0 15px; color: #aab6b0; font-size: 11px; line-height: 1.6; }
+.pill { padding: 4px 7px; border-radius: 99px; color: #aab6b0; background: rgba(255,255,255,.08); font-size: 10px; font-weight: 600; }
+.pill-green { color: #1f2728; background: #c9f56e; }
+.text-button { display: block; margin: 13px auto 0; padding: 0; border: 0; color: #aab6b0; background: transparent; cursor: pointer; font-size: 11px; }
+.metrics { display: grid; gap: 13px; }
+.metric-row { display: flex; justify-content: space-between; color: #aab6b0; font-size: 12px; }
+.metric-row strong { color: #eaf0eb; font-variant-numeric: tabular-nums; }
+.sidebar-footer { margin-top: auto; color: #7d8983; font-size: 10px; }
+.main-content { flex: 1; padding: 34px 44px 44px; overflow: auto; }
+.topbar { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 26px; }
+.eyebrow { margin: 0 0 6px; color: #80908a; font-size: 10px; font-weight: 800; letter-spacing: .15em; }
+h1, h2, p { margin: 0; }
+h1 { font-size: 30px; letter-spacing: -.05em; }
+h2 { font-size: 20px; letter-spacing: -.035em; }
+.icon-button { width: 32px; height: 32px; border: 1px solid #d9e0db; border-radius: 50%; color: #65736d; background: transparent; cursor: pointer; font-size: 22px; line-height: 1; }
+.preview-card { position: relative; min-height: 380px; overflow: hidden; border-radius: 18px; background: #101615; box-shadow: 0 12px 30px rgba(25,39,34,.12); }
+.preview { display: block; width: 100%; height: 100%; min-height: 380px; object-fit: cover; transform: scaleX(-1); }
+.preview-overlay { position: absolute; inset: 17px 18px auto; display: flex; justify-content: space-between; pointer-events: none; }
+.live-badge, .camera-label { display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px; border-radius: 99px; color: #fff; background: rgba(15,22,21,.68); font-size: 10px; font-weight: 700; letter-spacing: .08em; }
+.live-badge i { width: 6px; height: 6px; border-radius: 99px; background: #ff7569; }
+.camera-label { color: #d1dad5; letter-spacing: 0; font-weight: 500; }
+.events-section { margin-top: 31px; }
+.section-heading.large { align-items: flex-end; }
+.section-heading.large p { margin-top: 6px; color: #84918b; font-size: 12px; }
+.event-count { color: #8a9791; font-size: 10px; font-weight: 800; letter-spacing: .12em; }
+.empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; min-height: 170px; margin-top: 16px; border: 1px dashed #ccd6cf; border-radius: 15px; color: #8b9791; }
+.empty-state strong { color: #52605a; font-size: 13px; }
+.empty-state span { font-size: 11px; }
+.empty-icon { color: #c0ccc4; font-size: 31px; }
+.event-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; margin-top: 17px; }
+.event-card { overflow: hidden; border: 1px solid #e1e8e3; border-radius: 14px; background: #fff; cursor: pointer; transition: transform .15s, box-shadow .15s, border .15s; }
+.event-card:hover, .event-card.selected { border-color: #b7d97b; box-shadow: 0 8px 20px rgba(35,62,39,.08); transform: translateY(-2px); }
+.event-thumb { display: flex; align-items: flex-end; justify-content: space-between; height: 105px; padding: 11px; color: #fff; background: linear-gradient(145deg, #45675d, #182320); font-size: 10px; }
+.event-thumb button { padding: 4px 7px; border: 0; border-radius: 5px; color: #fff; background: rgba(0,0,0,.24); cursor: pointer; font-size: 10px; }
+.event-info { display: grid; gap: 5px; padding: 12px; }
+.event-info strong { font-size: 12px; }
+.event-info span { color: #8c9992; font-size: 10px; }
+.player-panel { display: grid; gap: 12px; margin-top: 22px; padding: 15px; border: 1px solid #dce5df; border-radius: 15px; background: #fff; }
+.player-panel > div { display: flex; justify-content: space-between; font-size: 12px; }
+.player-panel > div span { color: #829089; }
+.player-panel video { width: 100%; max-height: 420px; border-radius: 10px; background: #111; }

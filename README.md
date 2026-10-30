@@ -1,23 +1,29 @@
 # Sentry
 
-macOS 本地哨兵模式原型：连接摄像头，检测画面变化，识别主人并记录未知人员事件。
+Sentry 是一个运行在 macOS 上的本地哨兵模式应用：连接 PC 接入的摄像头，检测画面变化，识别主人并保存陌生人事件。
 
-## 当前功能
+## 技术栈
 
-- macOS SwiftUI 原生界面
-- 摄像头权限请求和实时预览
-- 后台菜单栏入口
-- 画面变化检测
-- 本地主人人脸录入
-- 主人 / 未知人员判断
-- 运动事件视频保存
-- 本地事件元数据保存
+- Electron
+- TypeScript
+- React
+- Vite / electron-vite
+- Chromium `getUserMedia` + `MediaRecorder`
+- `@vladmandic/face-api` 本地人脸检测和特征比对
+- Electron 主进程负责菜单栏、后台运行、本地事件存储和通知
+- Electron `safeStorage` 加密主人脸特征数据
 
 ## 开发
 
 ```bash
-swift build
-swift test
+npm install
+npm run dev
 ```
 
-当前原型使用 Swift Package 管理代码。摄像头权限需要通过带有 `Info.plist` 的应用包运行；后续构建脚本会生成 `.app` 包并配置登录启动。
+## 构建 macOS 应用
+
+```bash
+npm run dist
+```
+
+构建产物位于 `dist/`。应用默认在用户登录后启动，关闭窗口后继续通过菜单栏运行。

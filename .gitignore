@@ -4,3 +4,7 @@
 DerivedData/
 *.xcodeproj/xcuserdata/
 *.xcuserstate
+
+node_modules/
+out/
+dist/

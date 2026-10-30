@@ -1,0 +1,42 @@
+{
+  "name": "sentry",
+  "version": "0.1.0",
+  "description": "Local macOS sentry mode for connected cameras",
+  "main": "out/main/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "dist": "npm run build && electron-builder --mac dir",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@vladmandic/face-api": "^1.7.15",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "@vitejs/plugin-react": "^5.1.1",
+    "electron": "^39.1.2",
+    "electron-builder": "^26.0.12",
+    "electron-vite": "^5.0.0",
+    "typescript": "^5.9.3"
+  },
+  "build": {
+    "appId": "com.example.sentry",
+    "productName": "Sentry",
+    "asar": true,
+    "files": ["out/**/*", "package.json"],
+    "mac": {
+      "target": ["dir"],
+      "category": "public.app-category.security",
+      "extendInfo": {
+        "NSCameraUsageDescription": "Sentry 使用已接入的摄像头检测画面变化并记录安全事件。"
+      }
+    }
+  }
+}
