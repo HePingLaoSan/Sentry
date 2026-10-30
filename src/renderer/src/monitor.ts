@@ -1,6 +1,5 @@
 import type { EventClassification, SentryMode } from '../../shared/types';
 import { decideRecognition } from '../../shared/decision';
-import { ChunkBuffer } from '../../shared/chunk-buffer';
 import { FaceEngine } from './face-engine';
 import { MotionDetector } from './motion-detector';
 
@@ -12,28 +11,35 @@ interface MonitorCallbacks {
   onEventSaved: () => void;
 }
 
+interface RecorderSession {
+  recorder: MediaRecorder;
+  chunks: Blob[];
+  rotationTimer: number | null;
+}
+
 interface ActiveEvent {
   id: string;
   createdAt: string;
   classification: EventClassification;
   confidence?: number;
-  chunks: Blob[];
   endsAt: number;
 }
+
+const RECORDER_SESSION_MS = 30_000;
+const EVENT_EXTENSION_MS = 60_000;
 
 export class CameraMonitor {
   private readonly faceEngine = new FaceEngine();
   private readonly motionDetector = new MotionDetector();
   private readonly callbacks: MonitorCallbacks;
   private stream: MediaStream | null = null;
-  private recorder: MediaRecorder | null = null;
-  private recorderHeader: Blob | null = null;
-  private readonly recentChunks = new ChunkBuffer<Blob>(32);
+  private recorderSession: RecorderSession | null = null;
   private activeEvent: ActiveEvent | null = null;
   private eventTimer: number | null = null;
   private tickHandle: number | null = null;
   private analysisBusy = false;
   private lastAnalysisAt = 0;
+  private finalizingEvent = false;
   private mode: SentryMode = 'disarmed';
 
   constructor(callbacks: MonitorCallbacks) {
@@ -57,8 +63,9 @@ export class CameraMonitor {
   stop(): void {
     if (this.tickHandle !== null) window.clearInterval(this.tickHandle);
     this.tickHandle = null;
-    this.recorder?.stop();
-    this.recorder = null;
+    this.clearRecorderRotation(this.recorderSession);
+    if (this.recorderSession?.recorder.state === 'recording') this.recorderSession.recorder.stop();
+    this.recorderSession = null;
     this.stream?.getTracks().forEach((track) => track.stop());
     this.stream = null;
   }
@@ -88,26 +95,64 @@ export class CameraMonitor {
   }
 
   private startRecorder(): void {
-    if (!this.stream) return;
+    if (!this.stream || this.recorderSession) return;
     const mimeType = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'].find(MediaRecorder.isTypeSupported);
     if (!mimeType) throw new Error('当前系统不支持 WebM 录像');
-    this.recorder = new MediaRecorder(this.stream, { mimeType, videoBitsPerSecond: 2_500_000 });
-    this.recorder.ondataavailable = (event) => {
-      if (!event.data.size) return;
-      if (!this.recorderHeader) this.recorderHeader = event.data;
-      this.recentChunks.push(event.data);
-      if (this.activeEvent && Date.now() <= this.activeEvent.endsAt) {
-        this.activeEvent.chunks.push(event.data);
-      }
+
+    const recorder = new MediaRecorder(this.stream, { mimeType, videoBitsPerSecond: 2_500_000 });
+    const session: RecorderSession = { recorder, chunks: [], rotationTimer: null };
+    this.recorderSession = session;
+    recorder.ondataavailable = (event) => {
+      if (event.data.size) session.chunks.push(event.data);
     };
-    this.recorder.onerror = () => this.callbacks.onMessage('录像发生错误');
-    this.recorder.start(1000);
+    recorder.onerror = () => this.callbacks.onMessage('录像发生错误');
+    // Do not use a timeslice here. Individual MediaRecorder chunks are not
+    // guaranteed to be independently concatenable into a valid WebM file.
+    // The complete session Blob is emitted when the recorder stops.
+    recorder.start();
+    this.scheduleRecorderRotation(session);
+  }
+
+  private scheduleRecorderRotation(session: RecorderSession): void {
+    this.clearRecorderRotation(session);
+    session.rotationTimer = window.setTimeout(() => {
+      if (this.recorderSession !== session || this.activeEvent || this.finalizingEvent) return;
+      void this.rotateRecorder(session);
+    }, RECORDER_SESSION_MS);
+  }
+
+  private async rotateRecorder(session: RecorderSession): Promise<void> {
+    if (this.recorderSession !== session || this.activeEvent || this.finalizingEvent) return;
+    await this.stopRecorder(session);
+    if (this.stream && !this.recorderSession) this.startRecorder();
+  }
+
+  private clearRecorderRotation(session: RecorderSession | null): void {
+    if (session?.rotationTimer !== null && session?.rotationTimer !== undefined) {
+      window.clearTimeout(session.rotationTimer);
+      session.rotationTimer = null;
+    }
+  }
+
+  private stopRecorder(session: RecorderSession | null): Promise<Blob | null> {
+    if (!session) return Promise.resolve(null);
+    this.clearRecorderRotation(session);
+    if (this.recorderSession === session) this.recorderSession = null;
+    if (session.recorder.state === 'inactive') {
+      return Promise.resolve(session.chunks.length ? new Blob(session.chunks, { type: session.recorder.mimeType }) : null);
+    }
+    return new Promise((resolve) => {
+      session.recorder.addEventListener('stop', () => {
+        resolve(session.chunks.length ? new Blob(session.chunks, { type: session.recorder.mimeType }) : null);
+      }, { once: true });
+      session.recorder.stop();
+    });
   }
 
   private async tick(video: HTMLVideoElement): Promise<void> {
     const score = this.motionDetector.score(video);
     this.callbacks.onMotionScore(score);
-    if (score < this.motionDetector.threshold || this.analysisBusy || Date.now() - this.lastAnalysisAt < 800) return;
+    if (score < this.motionDetector.threshold || this.analysisBusy || this.finalizingEvent || Date.now() - this.lastAnalysisAt < 800) return;
     this.lastAnalysisAt = Date.now();
     this.analysisBusy = true;
     try {
@@ -128,23 +173,28 @@ export class CameraMonitor {
   }
 
   private beginOrExtendEvent(classification: EventClassification, confidence?: number): void {
+    if (this.finalizingEvent) return;
     const now = Date.now();
     if (this.activeEvent) {
-      this.activeEvent.endsAt = now + 60_000;
+      this.activeEvent.endsAt = now + EVENT_EXTENSION_MS;
       this.scheduleEventFinish(this.activeEvent.id);
       this.setMode('recording');
       return;
     }
 
+    // A rotation can briefly leave no active session. Start a fresh, valid
+    // recording instead of constructing a file from unrelated MediaRecorder
+    // fragments.
+    this.startRecorder();
     const id = crypto.randomUUID();
     this.activeEvent = {
       id,
       createdAt: new Date().toISOString(),
       classification,
       confidence,
-      chunks: [this.recorderHeader, ...this.recentChunks.toArray()].filter((chunk): chunk is Blob => chunk !== null),
-      endsAt: now + 60_000
+      endsAt: now + EVENT_EXTENSION_MS
     };
+    this.clearRecorderRotation(this.recorderSession);
     this.setMode('recording');
     this.callbacks.onMessage('检测到事件，正在录制');
     this.scheduleEventFinish(id);
@@ -152,29 +202,40 @@ export class CameraMonitor {
 
   private scheduleEventFinish(id: string): void {
     if (this.eventTimer !== null) window.clearTimeout(this.eventTimer);
-    this.eventTimer = window.setTimeout(() => void this.finishEvent(id), 60_100);
+    this.eventTimer = window.setTimeout(() => void this.finishEvent(id), EVENT_EXTENSION_MS + 100);
   }
 
   private async finishEvent(id: string): Promise<void> {
-    if (!this.activeEvent || this.activeEvent.id !== id) return;
+    if (!this.activeEvent || this.activeEvent.id !== id || this.finalizingEvent) return;
     const event = this.activeEvent;
-    this.activeEvent = null;
+    this.finalizingEvent = true;
     if (this.eventTimer !== null) window.clearTimeout(this.eventTimer);
     this.eventTimer = null;
-    const blob = new Blob(event.chunks, { type: this.recorder?.mimeType || 'video/webm' });
-    const video = await blob.arrayBuffer();
-    const thumbnail = await this.captureThumbnail();
-    await window.sentry.saveEvent({
-      id: event.id,
-      createdAt: event.createdAt,
-      classification: event.classification,
-      confidence: event.confidence,
-      video,
-      thumbnail
-    });
-    this.setMode('armed');
-    this.callbacks.onMessage('事件已保存');
-    this.callbacks.onEventSaved();
+
+    try {
+      const session = this.recorderSession;
+      const blob = await this.stopRecorder(session);
+      if (!blob) throw new Error('录像为空');
+      const video = await blob.arrayBuffer();
+      const thumbnail = await this.captureThumbnail();
+      await window.sentry.saveEvent({
+        id: event.id,
+        createdAt: event.createdAt,
+        classification: event.classification,
+        confidence: event.confidence,
+        video,
+        thumbnail
+      });
+      this.callbacks.onMessage('事件已保存');
+      this.callbacks.onEventSaved();
+    } catch (error) {
+      this.callbacks.onMessage(`事件保存失败：${error instanceof Error ? error.message : '未知错误'}`);
+    } finally {
+      this.activeEvent = null;
+      this.finalizingEvent = false;
+      if (this.stream) this.startRecorder();
+      this.setMode('armed');
+    }
   }
 
   private async captureThumbnail(): Promise<ArrayBuffer | undefined> {

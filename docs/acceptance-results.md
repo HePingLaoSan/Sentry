@@ -7,7 +7,7 @@
 
 - `npx tsc --noEmit` 通过。
 - `npm run build` 通过。
-- `npm test` 通过，共 5 项：主人单独出现不触发、陌生人/混合人员/无人画面变化分类、30 秒循环缓存、事件分类约束。
+- `npm test` 通过，共 4 项：主人单独出现不触发、陌生人/混合人员/无人画面变化分类、事件分类约束。
 - `npm run dist` 成功生成 `dist/mac-arm64/Sentry.app`。
 - 打包应用成功启动并创建 renderer target。
 - `window.sentry` preload bridge 可用。
@@ -17,6 +17,7 @@
 - 主人人脸特征保存后刷新应用仍可恢复；读取到 128 维特征。
 - 布防后保持主人单独出现在摄像头画面，事件数量保持为 0。
 - 通过事件 IPC 验证事件写入、刷新后列表恢复、视频读取、回放面板显示、删除后事件数量归零。
+- 通过 macOS Electron 实际 MediaRecorder 录制 4 秒视频并回放验证：时长约 4 秒、播放器无解码错误；连续生成的两条事件读取到不同 Blob。
 - 登录启动设置成功触发 macOS“登录项已添加”通知。
 - 摄像头调用只申请 video，默认不申请 audio。
 - 主进程使用 contextIsolation 和 nodeIntegration=false，renderer 通过 preload bridge 访问本地能力。
@@ -27,7 +28,7 @@
 - 修复 electron-vite 注入 `__dirname` 后重复声明导致的启动 SyntaxError。
 - 为 file URL 页面增加安全的人脸模型自定义协议，保持 preload bridge 可用。
 - 将核心识别决策抽成纯函数，并增加单元测试。
-- 将循环录像缓存抽成固定 32 个 1 秒片段的环形缓存，并增加单元测试。
+- 修复 MediaRecorder 分片直接拼接导致的 WebM 时间戳和解码错误；改为约 30 秒一个完整录像会话，事件结束时保存完整 Blob。
 
 ## 外部条件
 

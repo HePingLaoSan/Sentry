@@ -20,6 +20,8 @@ function App() {
   const [events, setEvents] = useState<SentryEvent[]>([]);
   const [selectedEvent, setSelectedEvent] = useState<SentryEvent | null>(null);
   const [videoURL, setVideoURL] = useState<string | null>(null);
+  const [videoError, setVideoError] = useState<string | null>(null);
+  const openRequestRef = useRef(0);
   const [busy, setBusy] = useState(false);
 
   const loadEvents = useCallback(async () => setEvents(await window.sentry.getEvents()), []);
@@ -62,19 +64,31 @@ function App() {
   };
 
   const openEvent = async (event: SentryEvent) => {
-    const buffer = await window.sentry.readVideo(event.id);
-    const url = URL.createObjectURL(new Blob([buffer], { type: 'video/webm' }));
-    if (videoURL) URL.revokeObjectURL(videoURL);
-    setVideoURL(url);
-    setSelectedEvent(event);
+    const requestId = ++openRequestRef.current;
+    setVideoError(null);
+    try {
+      const buffer = await window.sentry.readVideo(event.id);
+      if (requestId !== openRequestRef.current) return;
+      const url = URL.createObjectURL(new Blob([buffer], { type: 'video/webm' }));
+      if (videoURL) URL.revokeObjectURL(videoURL);
+      setVideoURL(url);
+      setSelectedEvent(event);
+    } catch (error) {
+      if (requestId !== openRequestRef.current) return;
+      setSelectedEvent(event);
+      setVideoURL(null);
+      setVideoError(`无法读取这条事件视频：${error instanceof Error ? error.message : '文件可能已损坏'}`);
+    }
   };
 
   const deleteEvent = async (event: SentryEvent) => {
     await window.sentry.deleteEvent(event.id);
     if (selectedEvent?.id === event.id) {
+      openRequestRef.current += 1;
       setSelectedEvent(null);
       if (videoURL) URL.revokeObjectURL(videoURL);
       setVideoURL(null);
+      setVideoError(null);
     }
     await loadEvents();
   };
@@ -108,7 +122,7 @@ function App() {
       <section className="events-section"><div className="section-heading large"><div><h2>最近事件</h2><p>未知人员或无法确认身份的变化会自动保存。</p></div><span className="event-count">{events.length} EVENTS</span></div>
         {events.length === 0 ? <div className="empty-state"><div className="empty-icon">◌</div><strong>还没有事件</strong><span>开启哨兵后，检测到未知人员会显示在这里。</span></div> : <div className="event-grid">{events.map((event) => <article className={`event-card ${selectedEvent?.id === event.id ? 'selected' : ''}`} key={event.id} onClick={() => void openEvent(event)}><div className="event-thumb"><span>{classificationLabels[event.classification]}</span><button onClick={(e) => { e.stopPropagation(); void deleteEvent(event); }}>删除</button></div><div className="event-info"><strong>{classificationLabels[event.classification]}</strong><span>{new Date(event.createdAt).toLocaleString('zh-CN')}</span></div></article>)}</div>}
       </section>
-      {selectedEvent && videoURL && <div className="player-panel"><div><strong>{classificationLabels[selectedEvent.classification]}</strong><span>{new Date(selectedEvent.createdAt).toLocaleString('zh-CN')}</span></div><video controls autoPlay src={videoURL} /></div>}
+      {selectedEvent && (videoURL || videoError) && <div className="player-panel"><div><strong>{classificationLabels[selectedEvent.classification]}</strong><span>{new Date(selectedEvent.createdAt).toLocaleString('zh-CN')}</span></div>{videoURL ? <video controls autoPlay src={videoURL} onError={() => setVideoError('这条事件视频无法解码，可能是旧版本生成的损坏文件。')} /> : <p className="error-message">{videoError}</p>}</div>}
     </main>
   </div>;
 }
