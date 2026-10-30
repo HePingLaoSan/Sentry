@@ -1,16 +1,52 @@
-import { app, BrowserWindow, ipcMain, Menu, nativeImage, Notification, Tray } from 'electron';
+import { app, BrowserWindow, ipcMain, Menu, nativeImage, net, Notification, protocol, Tray } from 'electron';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { pathToFileURL } from 'node:url';
+
 import { EventStore } from './event-store';
 import type { EventPayload, SentryMode } from '../shared/types';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const mainDir = __dirname;
+const rendererDir = path.resolve(mainDir, '../renderer');
+protocol.registerSchemesAsPrivileged([
+  { scheme: 'sentry', privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true, stream: true } },
+  { scheme: 'sentry-model', privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true, stream: true } }
+]);
 let mainWindow: BrowserWindow | null = null;
 let tray: Tray | null = null;
 let quitting = false;
 let currentMode: SentryMode = 'disarmed';
 let eventStore: EventStore;
 const trayIconDataURL = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAKUlEQVR42mOQV9f4TwlmABFP398hCw9iA05+zcOKRw0YWQYMwaRMCQYABQYO9ppq/o4AAAAASUVORK5CYII=';
+
+function registerAppProtocol(): void {
+  protocol.handle('sentry', async (request) => {
+    const requestURL = new URL(request.url);
+    const requestedPath = decodeURIComponent(requestURL.pathname === '/' ? '/index.html' : requestURL.pathname);
+    const filePath = path.resolve(rendererDir, `.${requestedPath}`);
+    if (filePath !== rendererDir && !filePath.startsWith(`${rendererDir}${path.sep}`)) {
+      return new Response('Forbidden', { status: 403 });
+    }
+    try {
+      return await net.fetch(pathToFileURL(filePath).toString());
+    } catch {
+      return new Response('Not found', { status: 404 });
+    }
+  });
+
+  protocol.handle('sentry-model', async (request) => {
+    const requestURL = new URL(request.url);
+    const requestedPath = decodeURIComponent(requestURL.pathname);
+    const filePath = path.resolve(rendererDir, `.${requestedPath}`);
+    if (filePath !== rendererDir && !filePath.startsWith(`${rendererDir}${path.sep}`)) {
+      return new Response('Forbidden', { status: 403 });
+    }
+    try {
+      return await net.fetch(pathToFileURL(filePath).toString());
+    } catch {
+      return new Response('Not found', { status: 404 });
+    }
+  });
+}
 
 function createWindow(): BrowserWindow {
   const window = new BrowserWindow({
@@ -21,10 +57,10 @@ function createWindow(): BrowserWindow {
     show: false,
     title: 'Sentry',
     webPreferences: {
-      preload: path.join(__dirname, '../preload/index.js'),
+      preload: path.join(mainDir, '../preload/index.mjs'),
       contextIsolation: true,
       nodeIntegration: false,
-      sandbox: true
+      sandbox: false
     }
   });
 
@@ -38,7 +74,7 @@ function createWindow(): BrowserWindow {
   if (process.env.ELECTRON_RENDERER_URL) {
     void window.loadURL(process.env.ELECTRON_RENDERER_URL);
   } else {
-    void window.loadFile(path.join(__dirname, '../renderer/index.html'));
+    void window.loadFile(path.join(mainDir, '../renderer/index.html'));
   }
   return window;
 }
@@ -95,6 +131,7 @@ function registerIpc(): void {
 app.whenReady().then(async () => {
   eventStore = new EventStore();
   await eventStore.initialize();
+  registerAppProtocol();
   registerIpc();
   mainWindow = createWindow();
   tray = new Tray(nativeImage.createFromDataURL(trayIconDataURL));

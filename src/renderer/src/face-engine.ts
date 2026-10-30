@@ -8,9 +8,9 @@ export class FaceEngine {
   async load(): Promise<void> {
     if (this.loaded) return;
     await Promise.all([
-      faceapi.nets.tinyFaceDetector.loadFromUri('/models'),
-      faceapi.nets.faceLandmark68TinyNet.loadFromUri('/models'),
-      faceapi.nets.faceRecognitionNet.loadFromUri('/models')
+      faceapi.nets.tinyFaceDetector.loadFromUri('sentry-model://renderer/models'),
+      faceapi.nets.faceLandmark68TinyNet.loadFromUri('sentry-model://renderer/models'),
+      faceapi.nets.faceRecognitionNet.loadFromUri('sentry-model://renderer/models')
     ]);
     const descriptor = await window.sentry.getOwnerDescriptor();
     this.ownerDescriptor = descriptor ? new Float32Array(descriptor) : null;

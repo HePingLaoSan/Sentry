@@ -1,4 +1,6 @@
-import type { EventClassification, RecognitionResult, SentryMode } from '../../shared/types';
+import type { EventClassification, SentryMode } from '../../shared/types';
+import { decideRecognition } from '../../shared/decision';
+import { ChunkBuffer } from '../../shared/chunk-buffer';
 import { FaceEngine } from './face-engine';
 import { MotionDetector } from './motion-detector';
 
@@ -26,7 +28,7 @@ export class CameraMonitor {
   private stream: MediaStream | null = null;
   private recorder: MediaRecorder | null = null;
   private recorderHeader: Blob | null = null;
-  private recentChunks: Blob[] = [];
+  private readonly recentChunks = new ChunkBuffer<Blob>(32);
   private activeEvent: ActiveEvent | null = null;
   private eventTimer: number | null = null;
   private tickHandle: number | null = null;
@@ -94,7 +96,6 @@ export class CameraMonitor {
       if (!event.data.size) return;
       if (!this.recorderHeader) this.recorderHeader = event.data;
       this.recentChunks.push(event.data);
-      while (this.recentChunks.length > 32) this.recentChunks.shift();
       if (this.activeEvent && Date.now() <= this.activeEvent.endsAt) {
         this.activeEvent.chunks.push(event.data);
       }
@@ -112,16 +113,12 @@ export class CameraMonitor {
     try {
       const result = await this.faceEngine.analyze(video);
       if (this.mode !== 'armed' && this.mode !== 'recording') return;
-      if (result.faceCount > 0 && result.unknownFaceCount === 0 && result.ownerFaceCount === result.faceCount) {
+      const decision = decideRecognition(result);
+      if (!decision.shouldTrigger) {
         this.callbacks.onMessage('检测到主人，已忽略本次变化');
         return;
       }
-      const classification: EventClassification = result.faceCount === 0
-        ? 'motion-without-person'
-        : result.ownerFaceCount > 0 && result.unknownFaceCount > 0
-          ? 'mixed-people'
-          : 'unknown-person';
-      this.beginOrExtendEvent(classification, result.bestDistance);
+      this.beginOrExtendEvent(decision.classification ?? 'unknown-person', result.bestDistance);
     } catch {
       this.callbacks.onMessage('人脸分析失败，已按未知事件处理');
       this.beginOrExtendEvent('unknown-person');
@@ -145,7 +142,7 @@ export class CameraMonitor {
       createdAt: new Date().toISOString(),
       classification,
       confidence,
-      chunks: [this.recorderHeader, ...this.recentChunks].filter((chunk): chunk is Blob => chunk !== null),
+      chunks: [this.recorderHeader, ...this.recentChunks.toArray()].filter((chunk): chunk is Blob => chunk !== null),
       endsAt: now + 60_000
     };
     this.setMode('recording');
