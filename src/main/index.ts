@@ -10,6 +10,7 @@ let tray: Tray | null = null;
 let quitting = false;
 let currentMode: SentryMode = 'disarmed';
 let eventStore: EventStore;
+const trayIconDataURL = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAKUlEQVR42mOQV9f4TwlmABFP398hCw9iA05+zcOKRw0YWQYMwaRMCQYABQYO9ppq/o4AAAAASUVORK5CYII=';
 
 function createWindow(): BrowserWindow {
   const window = new BrowserWindow({
@@ -96,8 +97,10 @@ app.whenReady().then(async () => {
   await eventStore.initialize();
   registerIpc();
   mainWindow = createWindow();
-  tray = new Tray(nativeImage.createEmpty());
+  tray = new Tray(nativeImage.createFromDataURL(trayIconDataURL));
+  tray.setToolTip('Sentry');
   updateTray();
+  if (!process.argv.includes('--hidden')) showWindow();
 
   if (app.isPackaged) {
     app.setLoginItemSettings({ openAtLogin: true, args: ['--hidden'] });
