@@ -41,7 +41,8 @@
       ],
       "category": "public.app-category.security",
       "extendInfo": {
-        "NSCameraUsageDescription": "Sentry 使用已接入的摄像头检测画面变化并记录安全事件。"
+        "NSCameraUsageDescription": "Sentry 使用已接入的摄像头检测画面变化并记录安全事件。",
+        "LSUIElement": true
       }
     },
     "asarUnpack": [

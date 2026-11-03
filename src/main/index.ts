@@ -185,6 +185,8 @@ function registerIpc(): void {
 }
 
 app.whenReady().then(async () => {
+  // Accessory apps keep their windows and menu bar entry without a Dock icon.
+  if (process.platform === 'darwin') app.setActivationPolicy('accessory');
   const dataRoot = path.join(app.getPath('userData'), 'sentry-data');
   settingsStore = new SettingsStore(dataRoot);
   await settingsStore.initialize();

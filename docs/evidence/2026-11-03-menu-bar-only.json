@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-03",
+  "feature": "macOS menu bar only, no Dock icon",
+  "configuration": {
+    "LSUIElement": true,
+    "runtimeActivationPolicy": "accessory"
+  },
+  "validation": {
+    "typecheckExit": 0,
+    "testsPassed": 75,
+    "testsFailed": 0,
+    "packageExit": 0,
+    "strictCodeSignatureExit": 0,
+    "isolatedPackagedWindowStates": {
+      "before": {
+        "dockVisible": false,
+        "windowVisible": false
+      },
+      "opened": {
+        "dockVisible": false,
+        "windowVisible": true,
+        "trayAlive": true
+      },
+      "closed": {
+        "dockVisible": false,
+        "windowVisible": false,
+        "windowDestroyed": false,
+        "trayAlive": true
+      }
+    },
+    "isolatedTrayExists": true,
+    "isolatedHiddenCamera": {
+      "videoTrack": "live",
+      "observedFrames": 150,
+      "observedSeconds": 37.085081
+    },
+    "isolatedQuitExit": 0,
+    "daily": {
+      "armed": true,
+      "camera": "live",
+      "events": 8,
+      "ownerEnrolled": true,
+      "packaged": true,
+      "dockVisible": false,
+      "windowVisible": [
+        false
+      ],
+      "baselineDataFilesUnchanged": 32
+    }
+  },
+  "menuOpenEvidence": "Actual menu callback invoked in isolated process; not a physical mouse click.",
+  "signingScope": "Local ad-hoc build; formal distribution remains unverified."
+}

@@ -31,7 +31,7 @@ npm run dist
 
 构建产物位于 `dist/`。`npm run dist` 生成本机调试包：使用 ad-hoc 签名封装完整资源，本机调试包不启用 hardened runtime，避免沿用 Electron 原始、与当前资源不匹配的签名。它不代表 Developer ID 签名、公证或 Gatekeeper 已通过。正式分发应使用有效 Developer ID 重新打包、启用 hardened runtime 并完成公证与目标 Mac 验收。
 
-应用默认在用户登录后启动，关闭窗口后继续通过菜单栏运行。
+应用默认在用户登录后启动，仅在 macOS 顶部菜单栏显示图标，不在 Dock 中显示。点击菜单栏图标可开启/关闭哨兵、打开主窗口和退出；关闭窗口后继续后台运行。
 
 
 ## 验收状态
