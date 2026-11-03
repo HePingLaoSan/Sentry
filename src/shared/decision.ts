@@ -6,16 +6,21 @@ export interface RecognitionDecision {
 }
 
 /**
- * The safe default is to trigger unless every detected face is confidently the owner.
+ * Only suppress when every detected person has an unambiguous owner face.
  */
 export function decideRecognition(result: RecognitionResult): RecognitionDecision {
-  if (result.faceCount > 0 && result.unknownFaceCount === 0 && result.ownerFaceCount === result.faceCount) {
+  const counts = [result.faceCount, result.ownerFaceCount, result.unknownFaceCount, result.personCount, result.unverifiedPersonCount];
+  if (counts.some(count => !Number.isInteger(count) || count < 0)
+    || result.ownerFaceCount + result.unknownFaceCount !== result.faceCount
+    || result.unverifiedPersonCount > result.personCount) return { shouldTrigger: true, classification: 'unknown-person' };
+  if (result.faceCount > 0 && result.unknownFaceCount === 0 && result.ownerFaceCount === result.faceCount
+    && result.personCount === result.faceCount && result.unverifiedPersonCount === 0) {
     return { shouldTrigger: false };
   }
-  if (result.faceCount === 0) {
+  if (result.faceCount === 0 && result.personCount === 0) {
     return { shouldTrigger: true, classification: 'motion-without-person' };
   }
-  if (result.ownerFaceCount > 0 && result.unknownFaceCount > 0) {
+  if (result.ownerFaceCount > 0 && (result.unknownFaceCount > 0 || result.unverifiedPersonCount > 0)) {
     return { shouldTrigger: true, classification: 'mixed-people' };
   }
   return { shouldTrigger: true, classification: 'unknown-person' };

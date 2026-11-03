@@ -1,0 +1,399 @@
+{
+  "date": "2026-11-02",
+  "packageVersion": "0.1.0",
+  "packaged": true,
+  "asarSha256": "b9a125e54bacae5309d98c3b1734ab43d31409b88590ba09ee3e5141c4e6eed5",
+  "isolatedUserData": "/var/folders/3f/cvdq_r3x5mjbv0pbq90m29v40000gn/T/sentry-retention-startup._3r3zuje",
+  "fixture": {
+    "events": 41,
+    "mp4": 21,
+    "legacyWebm": 20,
+    "ageDays": 2,
+    "retentionDays": 7,
+    "videoSource": "Copies of previously verified synthetic native clips; seeded fixtures do not represent 41 independent captures.",
+    "camera": "320x240, 4fps, constant black Y4M, 8-second loop",
+    "realBiometricData": false,
+    "baselineDataFiles": 84
+  },
+  "run1": {
+    "startedAtEpochMs": 1793604747513,
+    "sampleCount": 113,
+    "observedDurationSeconds": 111.68,
+    "eventCountSamples": [
+      41
+    ],
+    "cleanQuit": true,
+    "recordedMutationChannels": [
+      {
+        "at": 1793604749104,
+        "channel": "app:set-mode",
+        "mode": "disarmed"
+      },
+      {
+        "at": 1793604792331,
+        "channel": "app:set-mode",
+        "mode": "armed"
+      },
+      {
+        "at": 1793604793262,
+        "channel": "app:set-mode",
+        "mode": "disarmed"
+      },
+      {
+        "at": 1793604860335,
+        "channel": "app:set-mode",
+        "mode": "disarmed"
+      }
+    ],
+    "menuUpdates": [
+      {
+        "at": 1793604747938,
+        "items": [
+          {
+            "label": "Sentry · 已撤防",
+            "enabled": false
+          },
+          {
+            "label": "",
+            "enabled": true
+          },
+          {
+            "label": "开启哨兵",
+            "enabled": true
+          },
+          {
+            "label": "打开主窗口",
+            "enabled": true
+          },
+          {
+            "label": "",
+            "enabled": true
+          },
+          {
+            "label": "退出 Sentry",
+            "enabled": true
+          }
+        ]
+      },
+      {
+        "at": 1793604749104,
+        "items": [
+          {
+            "label": "Sentry · 已撤防",
+            "enabled": false
+          },
+          {
+            "label": "",
+            "enabled": true
+          },
+          {
+            "label": "开启哨兵",
+            "enabled": true
+          },
+          {
+            "label": "打开主窗口",
+            "enabled": true
+          },
+          {
+            "label": "",
+            "enabled": true
+          },
+          {
+            "label": "退出 Sentry",
+            "enabled": true
+          }
+        ]
+      },
+      {
+        "at": 1793604792332,
+        "items": [
+          {
+            "label": "Sentry · 已布防",
+            "enabled": false
+          },
+          {
+            "label": "",
+            "enabled": true
+          },
+          {
+            "label": "关闭哨兵",
+            "enabled": true
+          },
+          {
+            "label": "打开主窗口",
+            "enabled": true
+          },
+          {
+            "label": "",
+            "enabled": true
+          },
+          {
+            "label": "退出 Sentry",
+            "enabled": true
+          }
+        ]
+      },
+      {
+        "at": 1793604793262,
+        "items": [
+          {
+            "label": "Sentry · 已撤防",
+            "enabled": false
+          },
+          {
+            "label": "",
+            "enabled": true
+          },
+          {
+            "label": "开启哨兵",
+            "enabled": true
+          },
+          {
+            "label": "打开主窗口",
+            "enabled": true
+          },
+          {
+            "label": "",
+            "enabled": true
+          },
+          {
+            "label": "退出 Sentry",
+            "enabled": true
+          }
+        ]
+      },
+      {
+        "at": 1793604860337,
+        "items": [
+          {
+            "label": "Sentry · 已撤防",
+            "enabled": false
+          },
+          {
+            "label": "",
+            "enabled": true
+          },
+          {
+            "label": "开启哨兵",
+            "enabled": true
+          },
+          {
+            "label": "打开主窗口",
+            "enabled": true
+          },
+          {
+            "label": "",
+            "enabled": true
+          },
+          {
+            "label": "退出 Sentry",
+            "enabled": true
+          }
+        ]
+      }
+    ],
+    "callbackTest": [
+      {
+        "action": "arm",
+        "at": 1793604792327,
+        "method": "MenuItem.click function invocation; not OS menu input"
+      },
+      {
+        "action": "disarm",
+        "at": 1793604793262
+      },
+      {
+        "action": "open",
+        "at": 1793604845585,
+        "visible": true
+      },
+      {
+        "action": "close",
+        "at": 1793604845924,
+        "visible": false,
+        "destroyed": false
+      },
+      {
+        "action": "quit",
+        "at": 1793604860328
+      }
+    ],
+    "windowEvents": [
+      {
+        "event": "show",
+        "at": 1793604845447
+      },
+      {
+        "event": "close",
+        "at": 1793604845585
+      },
+      {
+        "event": "hide",
+        "at": 1793604845935
+      },
+      {
+        "event": "close",
+        "at": 1793604860365
+      }
+    ],
+    "loginRegistrationSuppressed": true,
+    "requestedLogin": {
+      "openAtLogin": false,
+      "args": [
+        "--hidden"
+      ]
+    }
+  },
+  "run2": {
+    "startedAtEpochMs": 1793604902747,
+    "sampleCount": 146,
+    "observedDurationSeconds": 144.492,
+    "eventCountSamples": [
+      41
+    ],
+    "cleanQuit": true,
+    "recordedMutationChannels": [
+      {
+        "at": 1793604903949,
+        "channel": "app:set-mode",
+        "mode": "disarmed"
+      },
+      {
+        "at": 1793605048161,
+        "channel": "app:set-mode",
+        "mode": "disarmed"
+      }
+    ],
+    "menuUpdates": [
+      {
+        "at": 1793604903169,
+        "items": [
+          {
+            "label": "Sentry · 已撤防",
+            "enabled": false
+          },
+          {
+            "label": "",
+            "enabled": true
+          },
+          {
+            "label": "开启哨兵",
+            "enabled": true
+          },
+          {
+            "label": "打开主窗口",
+            "enabled": true
+          },
+          {
+            "label": "",
+            "enabled": true
+          },
+          {
+            "label": "退出 Sentry",
+            "enabled": true
+          }
+        ]
+      },
+      {
+        "at": 1793604903949,
+        "items": [
+          {
+            "label": "Sentry · 已撤防",
+            "enabled": false
+          },
+          {
+            "label": "",
+            "enabled": true
+          },
+          {
+            "label": "开启哨兵",
+            "enabled": true
+          },
+          {
+            "label": "打开主窗口",
+            "enabled": true
+          },
+          {
+            "label": "",
+            "enabled": true
+          },
+          {
+            "label": "退出 Sentry",
+            "enabled": true
+          }
+        ]
+      },
+      {
+        "at": 1793605048165,
+        "items": [
+          {
+            "label": "Sentry · 已撤防",
+            "enabled": false
+          },
+          {
+            "label": "",
+            "enabled": true
+          },
+          {
+            "label": "开启哨兵",
+            "enabled": true
+          },
+          {
+            "label": "打开主窗口",
+            "enabled": true
+          },
+          {
+            "label": "",
+            "enabled": true
+          },
+          {
+            "label": "退出 Sentry",
+            "enabled": true
+          }
+        ]
+      }
+    ],
+    "callbackTest": [
+      {
+        "action": "quit-after-restart",
+        "at": 1793605048149
+      }
+    ],
+    "windowEvents": [
+      {
+        "event": "close",
+        "at": 1793605048194
+      }
+    ],
+    "loginRegistrationSuppressed": true,
+    "requestedLogin": {
+      "openAtLogin": false,
+      "args": [
+        "--hidden"
+      ]
+    }
+  },
+  "postRunBaseline": {
+    "unchanged": 84,
+    "changed": 0,
+    "missing": 0,
+    "eventCount": 41
+  },
+  "legacyPlaybackAfterRestart": {
+    "duration": 66.25,
+    "error": null,
+    "legacyNotice": true,
+    "paused": false,
+    "playerText": "画面变化2026/10/31 15:30:37本地录像导出 MP4关键时刻 0:57 / 1:06旧事件未记录关键时刻，可通过播放进度浏览录像。",
+    "ready": 4,
+    "thumbnailWidths": [
+      320,
+      320,
+      320,
+      320
+    ],
+    "time": 57.4252
+  },
+  "menuEvidenceScope": "Actual packaged Tray MenuItem.click functions invoked through main-process debugger, then genuine IPC and renderer state observed. This is not a physical click on the macOS status icon or its menu. B-04 remains partial.",
+  "dailyDataEvidenceScope": "No calls were made to the daily instance. This representative fixture did not reproduce spontaneous clearing; it cannot determine the actor or cause of the observed daily-library deletion."
+}

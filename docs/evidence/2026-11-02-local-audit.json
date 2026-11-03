@@ -1,0 +1,219 @@
+{
+  "date": "2026-11-02",
+  "platform": "macOS 26.6.2 (25G83), Apple Silicon",
+  "version": "0.1.0",
+  "acceptanceStatusCounts": {
+    "通过（本地）": 66,
+    "部分通过": 9,
+    "未通过": 1
+  },
+  "independentDependencyDirectory": {
+    "freshInstallThisTurn": false,
+    "previousLockedOfflineInstall": true,
+    "currentSourceTypecheckExit": 0,
+    "tests": {
+      "total": 75,
+      "passed": 75,
+      "failed": 0,
+      "skipped": 0
+    },
+    "buildExit": 0
+  },
+  "developmentStartup": {
+    "script": "npm run dev",
+    "isolatedUserData": true,
+    "fakeCamera": true,
+    "bridgeAvailable": true,
+    "videoTrack": "live",
+    "cleanQuit": true
+  },
+  "localPackage": {
+    "signatureDetails": {
+      "exitCode": 0,
+      "output": "Executable=/private/var/folders/3f/cvdq_r3x5mjbv0pbq90m29v40000gn/T/sentry-local-sign-package.z0fdgymj/mac-arm64/Sentry.app/Contents/MacOS/Sentry\nIdentifier=com.example.sentry\nFormat=app bundle with Mach-O thin (arm64)\nCodeDirectory v=20400 size=427 flags=0x2(adhoc) hashes=3+7 location=embedded\nSignature=adhoc\nInfo.plist entries=32\nTeamIdentifier=not set\nSealed Resources version=2 rules=13 files=20\nInternal requirements count=0 size=12"
+    },
+    "strictSignatureExit": 0,
+    "strictVerificationAfterRuntimeExit": 0,
+    "gatekeeper": {
+      "exitCode": 3,
+      "output": "/var/folders/3f/cvdq_r3x5mjbv0pbq90m29v40000gn/T/sentry-local-sign-package.z0fdgymj/mac-arm64/Sentry.app: rejected"
+    },
+    "validSigningIdentities": 0,
+    "hardenedRuntimeEnabled": false,
+    "notarized": false
+  },
+  "nativeIsolatedRun": {
+    "packaged": true,
+    "profileIsolated": true,
+    "syntheticOwnerRoundTrip": true,
+    "invalidOwnerRejected": true,
+    "ownerFileMode": "0o600",
+    "ownerIsNotPlaintext": true,
+    "clips": [
+      {
+        "id": "988def89-96dc-4a46-b829-bbc7546e2b17",
+        "actualDuration": 39.0,
+        "metadataDuration": 39.021899999976156,
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video"
+          }
+        ],
+        "decodeExit": 0,
+        "trigger": 30,
+        "thumbnailExists": true
+      },
+      {
+        "id": "a1575631-6f3c-465c-b58e-e6691b026a61",
+        "actualDuration": 66.25,
+        "metadataDuration": 66.35090000003576,
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video"
+          }
+        ],
+        "decodeExit": 0,
+        "trigger": 30,
+        "thumbnailExists": true
+      },
+      {
+        "id": "d068c9aa-f66f-429e-93b2-82ce70396f10",
+        "actualDuration": 66.25,
+        "metadataDuration": 66.35239999997616,
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video"
+          }
+        ],
+        "decodeExit": 0,
+        "trigger": 30,
+        "thumbnailExists": true
+      }
+    ],
+    "mainProcess": {
+      "packaged": true,
+      "loginRegistrationSuppressed": true,
+      "windowEvents": [
+        {
+          "event": "show",
+          "at": 1793603657230
+        },
+        {
+          "event": "close",
+          "at": 1793603750946
+        },
+        {
+          "event": "close",
+          "at": 1793603823695
+        },
+        {
+          "event": "hide",
+          "at": 1793603823957
+        },
+        {
+          "event": "close",
+          "at": 1793604011627
+        }
+      ],
+      "userData": "/private/var/folders/3f/cvdq_r3x5mjbv0pbq90m29v40000gn/T/sentry-sealed-native.kwhwizi_",
+      "encryptionAvailable": true,
+      "requestedLogin": {
+        "openAtLogin": false,
+        "args": [
+          "--hidden"
+        ]
+      },
+      "cleanQuit": true
+    },
+    "playback": {
+      "readyState": 4,
+      "error": null,
+      "durationSeconds": 66.25,
+      "activitySeekSeconds": 35.1107,
+      "playerBottom": 700,
+      "viewportHeight": 728,
+      "thumbnailWidths": [
+        320,
+        320,
+        320
+      ]
+    },
+    "thirdClipEndedByDisarm": true,
+    "cameraPermissionCaveat": "Fake camera/UI flags; granted here is not evidence of actual macOS TCC transitions."
+  },
+  "dailyUpdate": {
+    "preUpdateBaselineFilesUnchanged": 98,
+    "postUpdateEvents": 0,
+    "ownerStillEnrolled": true,
+    "mode": "armed",
+    "baselineUnchanged": 15,
+    "baselineMissing": 82,
+    "baselineChanged": 1,
+    "indexModifiedAt": "2026-11-02T15:21:52+08:00",
+    "observedHistoryNotice": "已删除 37 条事件及其录像、缩略图",
+    "attribution": "Unconfirmed; needs user confirmation of manual deletion. No daily deletion/clear/arm call was issued by the acceptance commands.",
+    "currentDataSnapshot": "/var/folders/3f/cvdq_r3x5mjbv0pbq90m29v40000gn/T/sentry-daily-observed-state.oms9vmnr",
+    "applicationBackup": "/var/folders/3f/cvdq_r3x5mjbv0pbq90m29v40000gn/T/sentry-before-sealed-update.c94dyrzg/Sentry.app",
+    "restoredOrOverwritten": false,
+    "integrityAcceptancePassed": false
+  },
+  "sourceSha256": {
+    "src/main/quit-coordinator.ts": "162afba0904ca462e9f7ca9d2389e5c4b3bf660c2352675760dee5a69676f7fa",
+    "src/main/settings-store.ts": "03540a1a57d28e7781475306d3ebbb8491c6a02c18d67caab91f5de5c34d77e5",
+    "src/main/event-metadata.ts": "3da7be0c1e05fc4e323c51879c634efb2b83285fcbef0b66918418379690401c",
+    "src/main/video-processor.ts": "941fc9f206033fabdb6666f400156128ed80b92354097bbb266e60eee9bf4eaa",
+    "src/main/index.ts": "388a5ed3c9197e392b1f53467b0f6bf7a68370af7e67ca9fb625ef81d726cfcc",
+    "src/main/event-store.ts": "4b1e47fa8b6e6178c09e08eea1047d4a985bf20ed1c9daa2b8eba41ecd9a7580",
+    "src/preload/index.ts": "bba605347d6b8973d0ea8279f0fcf3342c3f4b47e0178e7d7a638239ed8d1ec7",
+    "src/shared/person-detection.ts": "7d278431167c589b57e21d94096241e8f871d771da703f52d134283b32cfcf74",
+    "src/shared/settings.ts": "efb7da665762814bb8e0b5569e2ae272ff4d51a1587dbeeff335c1f6f7f937ed",
+    "src/shared/event-timeline.ts": "16f312300a94d4c7e8d28db12d4deaff174fee2524fa08ac3d5c85ca0db10d32",
+    "src/shared/types.ts": "554b9dddfc35260773a12ba8f027dd4fa44e53177240367faca8f6867910c68a",
+    "src/shared/decision.ts": "25e6a9d1daec35f3e90bf58a3ad914b4f24305e83577e1d8c6f268859b859ebe",
+    "src/renderer/src/App.tsx": "c0ce778ed39dd400832020f3e97ae110b74f99cf2d4c74886fa19e2ee894408b",
+    "src/renderer/src/main.tsx": "6e4c07d4a972de6f8fbdd53c2a594965ea5fb6f9f4952e59c9ad0c39572ac676",
+    "src/renderer/src/HistoryPanel.tsx": "ac6eee98a578f1b54fff0aaccaf052c1ccedb39a3a9978155bb797bca6538f63",
+    "src/renderer/src/motion-detector.ts": "3667e1780bd62505ed6fcb66e863890f19bf2ba3b73ae7654815f06247a2afcb",
+    "src/renderer/src/styles.css": "02dd6bd6ea704eacdd760de87444de9785eea40b83c609ac37f2252b411a568d",
+    "src/renderer/src/face-engine.ts": "ac1364421688d8a94535ba738eaaf2e295b1adc5c05b8adbf764912d5cbaa3fb",
+    "src/renderer/src/electron.d.ts": "b73b846a486a3c482bbb4374c9c54ace68d3aedf2bb7f0de6648d9cdea959ff6",
+    "src/renderer/src/EventThumbnail.tsx": "9948dc7381963acad2db5adb0a2e35e70b94462f1683356309213f58ced897f6",
+    "src/renderer/src/SettingsPanel.tsx": "dc3e98191122be5b78f29d93d38877dbc01a2108cd51254ca8e2298b70069995",
+    "src/renderer/src/tf-runtime.ts": "4e7bc4f4f15f808253bd871fe5e04b82c4f80f03f913e8363d2c935c83bb59ab",
+    "src/renderer/src/person-engine.ts": "fc425c46519c804a978d2234a2993028d0c691c9131b9c2667f3c5ce1945686e",
+    "src/renderer/src/styles.d.ts": "da5bf71d48cf909584a01c80b445f730507068f5b34c920f352e2bfcf0315e4c",
+    "src/renderer/src/monitor.ts": "659b2bc1a18c2115f7c0bc508e67593db07baf5e501bf06020442b7aa1ce6a44",
+    "src/renderer/src/monitor-errors.ts": "d0f5934c65a49614c4420c46342e77c32e6c483a34f43ae57da7327e9b5bfe57",
+    "tests/event-timeline.test.mjs": "40e4320c51170961a269fa96090eb223a8beca9070e042c3f5eec34d099a5343",
+    "tests/model-assets.test.mjs": "e07c74d72c9db1893ab20852c38c42944d1ef7ba41adf69f1ef3ab0405a09440",
+    "tests/quit-coordinator.test.mjs": "afe92a229db4765c89782fd2da2a8fd40366082fc2572bab19cb96b2fd858e78",
+    "tests/monitor-errors.test.mjs": "a8eb54dc0aed379771adaafac9b276f5126b5179b542c914f3c8707d15d3637b",
+    "tests/face-engine.test.mjs": "c27c7d8274555ee568cfdc04e192302e4969263366c9aa34815c6f36bbde8057",
+    "tests/decision.test.mjs": "f00ef2ca48d4f3a02556b74b48c7fda75d583faab013484833b441c9268140b8",
+    "tests/event-store.test.mjs": "f2f05420f1072b8fa775914792cd9320b7d8c59857d378f4ef9efff25b06d681",
+    "tests/video-processor.test.mjs": "2913c5b238f6af260847886898ca22c4cd0aa9a42c21e192788950fab853f00b",
+    "tests/event-store-persistence.test.mjs": "9180d5d86b3ad16e9b7a78296ca789c7a0e6af996d7aefd893225076499c23b7",
+    "tests/settings-store.test.mjs": "6d2fe92b3b5e939f13c590356fcd8ddfabd4d3a9e731cb8169d94d140b9b78ea",
+    "tests/person-detection.test.mjs": "dfe8783a35803c136b9d91c03ac3f453c0f6ec49f904f42a3ae07292a4d75967",
+    "tests/motion-detector.test.mjs": "ad818dd0f55b11bae1b0ce93ce2597d3ba3c944b417ecb68cbd62c4853d0dbf1",
+    "tests/tf-runtime.test.mjs": "3673c15a369790848b0dbe1ec78342a30526391ddfafdf5b56c3679d0b54b2f6",
+    "tests/monitor-lifecycle.test.mjs": "174703a3a287c42e8991bbd0ddb8971fbb939762496ec868c705d80cbe52f387",
+    "tests/helpers/monitor-harness.mjs": "fc4d86835f5db6f891967fae7b9cacd63e9238628d2ac1d726062767ab3cb642",
+    "package.json": "a3c804182962d37f1d27a163a60d79c7b53db8f1a92fcb2a2da27f109d200d19",
+    "package-lock.json": "4f304e71ddc88527f3ef62f8b60b2925786dbc2f6239e1b1bc7ba30549625afe",
+    "electron.vite.config.ts": "8296ab9647707bc2399f966afd1c1fc33de8159fb999872fc7dad871061b3b08",
+    "tsconfig.json": "d0de2e9981401c768abae644b307a57df524243eab2f10cfa77d8a49f72054b2"
+  },
+  "logLocations": [
+    "/tmp/sentry-completion-clean-tests.log",
+    "/tmp/sentry-completion-clean-build.log",
+    "/tmp/sentry-local-sign-build.log",
+    "/tmp/sentry-local-sign-verification.json",
+    "/tmp/sentry-sealed-native-result.json",
+    "/tmp/sentry-current-dev.log"
+  ],
+  "temporaryEvidenceRetention": "Native videos, screenshot and full logs remain local temporary artifacts; this JSON is a durable summary, not replacement for the physical acceptance."
+}

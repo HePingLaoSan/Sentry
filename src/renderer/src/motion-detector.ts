@@ -1,5 +1,6 @@
 export class MotionDetector {
   threshold = 0.075;
+  private canvas: HTMLCanvasElement | null = null;
   private previous: Uint8ClampedArray | null = null;
 
   reset(): void {
@@ -10,9 +11,12 @@ export class MotionDetector {
     if (!video.videoWidth || !video.videoHeight) return 0;
     const width = 64;
     const height = 36;
-    const canvas = document.createElement('canvas');
-    canvas.width = width;
-    canvas.height = height;
+    const canvas = this.canvas ?? document.createElement('canvas');
+    if (!this.canvas) {
+      canvas.width = width;
+      canvas.height = height;
+      this.canvas = canvas;
+    }
     const context = canvas.getContext('2d', { willReadFrequently: true });
     if (!context) return 0;
     context.drawImage(video, 0, 0, width, height);
