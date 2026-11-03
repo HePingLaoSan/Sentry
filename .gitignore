@@ -8,3 +8,16 @@ DerivedData/
 node_modules/
 out/
 dist/
+
+# Local configuration, signing material and runtime camera data
+.env
+.env.*
+!.env.example
+*.p12
+*.pfx
+*.mobileprovision
+*.provisionprofile
+*.key
+*.pem
+*.log
+sentry-data/

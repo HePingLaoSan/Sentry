@@ -51,5 +51,14 @@
   },
   "engines": {
     "node": ">=22.18.0"
-  }
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HePingLaoSan/Sentry.git"
+  },
+  "bugs": {
+    "url": "https://github.com/HePingLaoSan/Sentry/issues"
+  },
+  "homepage": "https://github.com/HePingLaoSan/Sentry#readme"
 }

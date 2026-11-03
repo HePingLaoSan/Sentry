@@ -1,0 +1,41 @@
+{
+  "sourcePackage": "@vladmandic/face-api",
+  "version": "1.7.15",
+  "sourceDirectory": "model/",
+  "upstream": "https://github.com/vladmandic/face-api",
+  "packageLicense": "MIT",
+  "licenseNotice": "../../../../licenses/face-api-MIT.txt",
+  "verifiedAgainstInstalledPackage": true,
+  "assets": [
+    {
+      "path": "face_landmark_68_tiny_model-weights_manifest.json",
+      "bytes": 4806,
+      "sha256": "9a1a5dd19fd814fd5095c3cb58f8e0d3193b8c5b9a6715b30a69d559aea31ad4"
+    },
+    {
+      "path": "face_landmark_68_tiny_model.bin",
+      "bytes": 77224,
+      "sha256": "b98e9f2f7da76f8a6dda9741a36ed485b224b889d552de2b2c1bb16217f67bfc"
+    },
+    {
+      "path": "face_recognition_model-weights_manifest.json",
+      "bytes": 19615,
+      "sha256": "cbaffa501b0b9275a12b63357a6843e7e30c054e1c9151e1a5f879b26e32986b"
+    },
+    {
+      "path": "face_recognition_model.bin",
+      "bytes": 6444032,
+      "sha256": "b413e420d6840b2775fba32008db6f3cddb07d485967fb42cfcf379c16a8c589"
+    },
+    {
+      "path": "tiny_face_detector_model-weights_manifest.json",
+      "bytes": 3219,
+      "sha256": "5d1af4849ac48d5b985f4a9b16010c512353ddd6fcc63d50fd0bc9e9e64296e5"
+    },
+    {
+      "path": "tiny_face_detector_model.bin",
+      "bytes": 193321,
+      "sha256": "b7503ce7df31039b1c43316a9b865cab6a70dd748cc602d3fa28b551503c3871"
+    }
+  ]
+}
