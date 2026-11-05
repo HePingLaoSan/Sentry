@@ -25,7 +25,7 @@ let currentMode: SentryMode = 'disarmed';
 let eventStore: EventStore;
 let settingsStore: SettingsStore;
 let cleanupTimer: ReturnType<typeof setInterval> | null = null;
-const trayIconDataURL = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAKUlEQVR42mOQV9f4TwlmABFP398hCw9iA05+zcOKRw0YWQYMwaRMCQYABQYO9ppq/o4AAAAASUVORK5CYII=';
+const trayIconPath = path.join(mainDir, '../../assets/sentry-menu-template.png');
 
 function registerAppProtocol(): void {
   protocol.handle('sentry', async (request) => {
@@ -195,7 +195,7 @@ app.whenReady().then(async () => {
   registerAppProtocol();
   registerIpc();
   mainWindow = createWindow();
-  tray = new Tray(nativeImage.createFromDataURL(trayIconDataURL));
+  tray = new Tray(nativeImage.createFromPath(trayIconPath));
   tray.setToolTip('Sentry');
   updateTray();
   if (!process.argv.includes('--hidden')) showWindow();

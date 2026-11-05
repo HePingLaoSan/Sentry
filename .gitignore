@@ -21,3 +21,7 @@ dist/
 *.pem
 *.log
 sentry-data/
+
+# Icon build intermediates
+assets/generated/
+assets/icon.iconset/

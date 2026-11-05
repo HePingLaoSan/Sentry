@@ -33,7 +33,8 @@
     "asar": true,
     "files": [
       "out/**/*",
-      "package.json"
+      "package.json",
+      "assets/sentry-menu-template.png"
     ],
     "mac": {
       "target": [
@@ -43,7 +44,8 @@
       "extendInfo": {
         "NSCameraUsageDescription": "Sentry 使用已接入的摄像头检测画面变化并记录安全事件。",
         "LSUIElement": true
-      }
+      },
+      "icon": "assets/sentry.icns"
     },
     "asarUnpack": [
       "node_modules/ffmpeg-static/ffmpeg"
